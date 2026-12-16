@@ -24,7 +24,7 @@ const CENSUS_URL: &str = "https://geocoding.geo.census.gov/geocoder/locations/on
 const USER_AGENT: &str = "Mozilla/5.0 (MagicMirror)";
 const REFERER: &str =
     "https://itmdapps.milwaukee.gov/DpwServletsPublicAll/getCollectionScheduleByGPS.jsp";
-const RECYCLE_BLUE: &str = "#21864f3";
+const RECYCLE_BLUE: &str = "#2196f3";
 const GARBAGE_GREEN: &str = "#4caf50";
 
 struct Config {
@@ -404,7 +404,7 @@ fn to_rows(schedule: Option<&Schedule>, today: NaiveDate) -> Vec<Row> {
         .into_iter()
         .map(|(date, is_recycling, service)| {
             let (name, icon, color) = if is_recycling {
-                ("Recycling", "fa-recycling", RECYCLE_BLUE)
+                ("Recycling", "fa-recycle", RECYCLE_BLUE)
             } else {
                 ("Garbage", "fa-trash", GARBAGE_GREEN)
             };
